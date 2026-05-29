@@ -1,0 +1,25 @@
+{
+  "name": "prohub-ios",
+  "version": "1.0.0",
+  "description": "Standalone iOS Capacitor shell for yProHub",
+  "main": "index.js",
+  "scripts": {
+    "web:build": "npm --prefix ../prohub-ui run build -- --configuration development",
+    "web:copy": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (!(Test-Path .\\www)) { New-Item -ItemType Directory -Path .\\www }; if (Test-Path .\\www\\*) { Remove-Item .\\www\\* -Recurse -Force }; Copy-Item ..\\prohub-ui\\dist\\prohub-ui\\browser\\* .\\www\\ -Recurse -Force\"",
+    "web:sync": "npm run web:build && npm run web:copy && npm run cap:sync",
+    "cap:sync": "npx cap sync ios",
+    "cap:copy": "npx cap copy ios",
+    "cap:open": "npx cap open ios",
+    "ios": "npx cap run ios",
+    "test": "echo \"No tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/cli": "^8.3.4",
+    "@capacitor/core": "^8.3.4",
+    "@capacitor/ios": "^8.3.4"
+  }
+}
