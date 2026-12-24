@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "web:build": "npm --prefix ../prohub-ui run build -- --configuration development",
-    "web:copy": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"if (!(Test-Path .\\www)) { New-Item -ItemType Directory -Path .\\www }; if (Test-Path .\\www\\*) { Remove-Item .\\www\\* -Recurse -Force }; Copy-Item ..\\prohub-ui\\dist\\prohub-ui\\browser\\* .\\www\\ -Recurse -Force\"",
+    "web:copy": "node scripts/copy-web.js",
     "web:sync": "npm run web:build && npm run web:copy && npm run cap:sync",
     "cap:sync": "npx cap sync ios",
     "cap:copy": "npx cap copy ios",
